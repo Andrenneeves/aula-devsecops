@@ -1,13 +1,11 @@
-
-
 name: CI
-
 
 on:
   push:
     branches: [ main ]
   # Allows you to run this workflow manually from the Actions tab
- # workflow_dispatch:
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,20 +14,19 @@ jobs:
       # Runs a single command using the runners shell
       - name: Build
         run: echo "Build"
-        
-  test:       
-   runs-on: ubuntu-latest
-   needs: build
 
-   steps:
+  test:
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
       - name: Test
         run: echo "Test"
-        
- deploy:
-     runs-on: ubuntu-latest
-     needs: test
-     
-steps:
-     - name: Deploy
-       run: echo "Deploy"
-      
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Deploy
+        run: echo "Deploy"
